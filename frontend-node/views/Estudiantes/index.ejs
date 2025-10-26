@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="es" data-bs-theme="light">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Estudiantes - Sistema UMG</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      --success-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+      --danger-gradient: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+      --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      --card-hover-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      min-height: 100vh;
+    }
+
+    .main-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    .header-card {
+      background: var(--primary-gradient);
+      border-radius: 20px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      color: white;
+      box-shadow: var(--card-shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      transform: rotate(45deg);
+    }
+
+    .header-card h1 {
+      font-weight: 700;
+      font-size: 2.5rem;
+      margin: 0;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn-modern {
+      border-radius: 25px;
+      padding: 0.75rem 2rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border: none;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-modern:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-primary-modern {
+      background: var(--primary-gradient);
+      color: white;
+    }
+
+    .btn-success-modern {
+      background: var(--success-gradient);
+      color: white;
+    }
+
+    .btn-danger-modern {
+      background: var(--danger-gradient);
+      color: white;
+    }
+
+    .btn-secondary-modern {
+      background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+      color: #333;
+    }
+
+    .theme-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 1000;
+      background: var(--primary-gradient);
+      border: none;
+      border-radius: 50px;
+      width: 60px;
+      height: 60px;
+      color: white;
+      font-size: 1.2rem;
+      box-shadow: var(--card-shadow);
+      transition: all 0.3s ease;
+    }
+
+    .theme-toggle:hover {
+      transform: scale(1.1);
+    }
+
+    .data-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: var(--card-shadow);
+      transition: all 0.3s ease;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .data-card:hover {
+      box-shadow: var(--card-hover-shadow);
+      transform: translateY(-5px);
+    }
+
+    .table-modern {
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    }
+
+    .table-modern thead {
+      background: var(--primary-gradient);
+      color: white;
+    }
+
+    .table-modern thead th {
+      border: none;
+      padding: 1.2rem 1rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-size: 0.85rem;
+    }
+
+    .table-modern tbody tr {
+      transition: all 0.3s ease;
+    }
+
+    .table-modern tbody tr:hover {
+      background: linear-gradient(90deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+      transform: scale(1.01);
+    }
+
+    .table-modern tbody td {
+      padding: 1rem;
+      border: none;
+      vertical-align: middle;
+    }
+
+    .student-badge {
+      display: inline-block;
+      padding: 0.3rem 0.8rem;
+      background: var(--primary-gradient);
+      color: white;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    .blood-type-badge {
+      display: inline-block;
+      padding: 0.3rem 0.8rem;
+      background: var(--danger-gradient);
+      color: white;
+      border-radius: 15px;
+      font-weight: 600;
+      font-size: 0.8rem;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .modal-modern .modal-content {
+      border-radius: 20px;
+      border: none;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-modern .modal-header {
+      background: var(--primary-gradient);
+      color: white;
+      border-radius: 20px 20px 0 0;
+      border: none;
+      padding: 1.5rem 2rem;
+    }
+
+    .modal-modern .modal-title {
+      font-weight: 600;
+      font-size: 1.3rem;
+    }
+
+    .modal-modern .btn-close {
+      filter: invert(1);
+    }
+
+    .form-control-modern {
+      border: 2px solid #e9ecef;
+      border-radius: 15px;
+      padding: 0.75rem 1rem;
+      transition: all 0.3s ease;
+      background: rgba(255, 255, 255, 0.8);
+    }
+
+    .form-control-modern:focus {
+      border-color: #667eea;
+      box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+      background: white;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.6s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .loading-spinner {
+      display: none;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .spinner-border-modern {
+      width: 3rem;
+      height: 3rem;
+      border-width: 0.3rem;
+      border-color: #667eea;
+      border-right-color: transparent;
+    }
+
+    /* Dark mode styles */
+    [data-bs-theme="dark"] body {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    }
+
+    [data-bs-theme="dark"] .data-card {
+      background: rgba(30, 30, 60, 0.9);
+      color: #e9ecef;
+    }
+
+    [data-bs-theme="dark"] .table-modern tbody tr:hover {
+      background: linear-gradient(90deg, rgba(102, 126, 234, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%);
+    }
+  </style>
+</head>
+<body>
+  <!-- Theme Toggle Button -->
+  <button class="theme-toggle" onclick="toggleTheme()" title="Cambiar tema">
+    <i class="fas fa-moon" id="theme-icon"></i>
+  </button>
+
+  <div class="main-container fade-in">
+    <!-- Header Card -->
+    <div class="header-card">
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <h1><i class="fas fa-graduation-cap me-3"></i>Estudiantes</h1>
+          <p class="mb-0 opacity-75">Sistema de Gestión Universitaria</p>
+        </div>
+        <div>
+          <a class="btn btn-secondary-modern btn-modern me-3" href="/tipos-sangre">
+            <i class="fas fa-tint me-2"></i>Tipos de Sangre
+          </a>
+          <button id="btnNuevo" class="btn btn-success-modern btn-modern">
+            <i class="fas fa-plus me-2"></i>Nuevo Estudiante
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Error Alert -->
+    <% if (error) { %>
+      <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="fas fa-exclamation-triangle me-2"></i>
+        <%= typeof error === 'string' ? error : JSON.stringify(error) %>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      </div>
+    <% } %>
+
+    <!-- Loading Spinner -->
+    <div class="loading-spinner" id="loadingSpinner">
+      <div class="spinner-border spinner-border-modern" role="status">
+        <span class="visually-hidden">Cargando...</span>
+      </div>
+      <p class="mt-3 text-muted">Cargando estudiantes...</p>
+    </div>
+
+    <!-- Data Card -->
+    <div class="data-card">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="mb-0">
+          <i class="fas fa-users me-2 text-primary"></i>
+          Lista de Estudiantes
+          <span class="badge bg-primary ms-2"><%= estudiantes.length %></span>
+        </h3>
+        <div class="input-group" style="width: 300px;">
+          <span class="input-group-text"><i class="fas fa-search"></i></span>
+          <input type="text" class="form-control" id="searchInput" placeholder="Buscar estudiante...">
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table table-modern" id="tblEstudiantes">
+          <thead>
+            <tr>
+              <th><i class="fas fa-id-card me-2"></i>Carné</th>
+              <th><i class="fas fa-user me-2"></i>Nombres</th>
+              <th><i class="fas fa-user-tag me-2"></i>Apellidos</th>
+              <th><i class="fas fa-map-marker-alt me-2"></i>Dirección</th>
+              <th><i class="fas fa-phone me-2"></i>Teléfono</th>
+              <th><i class="fas fa-envelope me-2"></i>Correo</th>
+              <th><i class="fas fa-calendar me-2"></i>Fecha Nac.</th>
+              <th><i class="fas fa-tint me-2"></i>Tipo Sangre</th>
+              <th style="width:160px"><i class="fas fa-cog me-2"></i>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+          <% estudiantes.forEach(e => { %>
+            <tr data-estudiante='<%- JSON.stringify(e) %>' class="student-row">
+              <td><span class="student-badge"><%= e.carne %></span></td>
+              <td class="fw-semibold"><%= e.nombres %></td>
+              <td class="fw-semibold"><%= e.apellidos %></td>
+              <td><small class="text-muted"><%= e.direccion || "No especificado" %></small></td>
+              <td>
+                <% if (e.telefono) { %>
+                  <a href="tel:<%= e.telefono %>" class="text-decoration-none">
+                    <i class="fas fa-phone-alt me-1"></i><%= e.telefono %>
+                  </a>
+                <% } else { %>
+                  <span class="text-muted">-</span>
+                <% } %>
+              </td>
+              <td>
+                <% if (e.correo_Electronico) { %>
+                  <a href="mailto:<%= e.correo_Electronico %>" class="text-decoration-none">
+                    <i class="fas fa-envelope me-1"></i><%= e.correo_Electronico %>
+                  </a>
+                <% } else { %>
+                  <span class="text-muted">-</span>
+                <% } %>
+              </td>
+              <td>
+                <% if (e.fecha_Nacimiento) { %>
+                  <small><%= new Date(e.fecha_Nacimiento).toLocaleDateString('es-ES') %></small>
+                <% } else { %>
+                  <span class="text-muted">-</span>
+                <% } %>
+              </td>
+              <td>
+                <% if (e.tipoSangre && e.tipoSangre.sangre) { %>
+                  <span class="blood-type-badge"><%= e.tipoSangre.sangre %></span>
+                <% } else { %>
+                  <span class="text-muted">-</span>
+                <% } %>
+              </td>
+              <td>
+                <div class="btn-group">
+                  <button class="btn btn-sm btn-primary-modern btn-edit" title="Editar">
+                    <i class="fas fa-edit"></i>
+                  </button>
+                  <form action="/estudiantes/<%= e.id_Estudiante %>/delete" method="post" class="frm-delete ms-1 d-inline">
+                    <button type="submit" class="btn btn-sm btn-danger-modern" title="Eliminar">
+                      <i class="fas fa-trash"></i>
+                    </button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+          <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Moderno -->
+  <div class="modal modal-modern fade" id="mdlEstudiante" tabindex="-1" data-bs-backdrop="static">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <form id="frmEstudiante" method="post">
+          <div class="modal-header">
+            <h5 class="modal-title" id="mdlTitle">
+              <i class="fas fa-user-plus me-2"></i>Estudiante
+            </h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body p-4">
+            <div class="row g-4">
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">
+                  <i class="fas fa-id-card me-2 text-primary"></i>Carné *
+                </label>
+                <input name="carne" id="carne" class="form-control form-control-modern" required
+                       pattern="^E(00[1-9]|0[1-9][0-9]|[1-9][0-9]{2})$"
+                       title="Formato: E001 a E999" placeholder="E001">
+                <div class="form-text">Formato: E001 a E999</div>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">
+                  <i class="fas fa-user me-2 text-success"></i>Nombres *
+                </label>
+                <input name="nombres" id="nombres" class="form-control form-control-modern" required
+                       placeholder="Ingrese los nombres">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">
+                  <i class="fas fa-user-tag me-2 text-info"></i>Apellidos *
+                </label>
+                <input name="apellidos" id="apellidos" class="form-control form-control-modern" required
+                       placeholder="Ingrese los apellidos">
+              </div>
+
+              <div class="col-md-12">
+                <label class="form-label fw-semibold">
+                  <i class="fas fa-map-marker-alt me-2 text-danger"></i>Dirección
+                </label>
+                <input name="direccion" id="direccion" class="form-control form-control-modern"
+                       placeholder="Ingrese la dirección completa">
+              </div>
+
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">
+                  <i class="fas fa-phone me-2 text-warning"></i>Teléfono
+                </label>
+                <input name="telefono" id="telefono" class="form-control form-control-modern"
+                       placeholder="12345678" pattern="[0-9]{8,}">
+              </div>
+              <div class="col-md-8">
+                <label class="form-label fw-semibold">
+                  <i class="fas fa-envelope me-2 text-purple"></i>Correo Electrónico
+                </label>
+                <input type="email" name="correo_Electronico" id="correo_Electronico" 
+                       class="form-control form-control-modern" placeholder="estudiante@ejemplo.com">
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">
+                  <i class="fas fa-calendar me-2 text-primary"></i>Fecha de Nacimiento
+                </label>
+                <input type="date" name="fecha_Nacimiento" id="fecha_Nacimiento" 
+                       class="form-control form-control-modern">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">
+                  <i class="fas fa-tint me-2 text-danger"></i>Tipo de Sangre *
+                </label>
+                <select name="id_Tipo_Sangre" id="id_Tipo_Sangre" class="form-select form-control-modern" required>
+                  <option value="">Seleccione un tipo</option>
+                  <% tipos.forEach(t => { %>
+                    <option value="<%= t.id_Tipo_Sangre %>"><%= t.sangre %></option>
+                  <% }) %>
+                </select>
+                <input type="hidden" name="tipoSangreNombre" id="tipoSangreNombre">
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer p-4 border-0">
+            <button class="btn btn-secondary-modern btn-modern" data-bs-dismiss="modal" type="button">
+              <i class="fas fa-times me-2"></i>Cancelar
+            </button>
+            <button class="btn btn-success-modern btn-modern" type="submit">
+              <i class="fas fa-save me-2"></i>Guardar
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script>
+    // Inicialización
+    const mdl = new bootstrap.Modal('#mdlEstudiante');
+    const selTipo = document.getElementById('id_Tipo_Sangre');
+    const hiddenNombre = document.getElementById('tipoSangreNombre');
+    const searchInput = document.getElementById('searchInput');
+
+    // Función para sincronizar el tipo de sangre
+    const syncNombre = () => {
+      hiddenNombre.value = selTipo.options[selTipo.selectedIndex]?.text || '';
+    };
+    selTipo.addEventListener('change', syncNombre);
+    syncNombre();
+
+    // Función para cambiar tema
+    function toggleTheme() {
+      const html = document.documentElement;
+      const currentTheme = html.getAttribute('data-bs-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      const icon = document.getElementById('theme-icon');
+      
+      html.setAttribute('data-bs-theme', newTheme);
+      icon.className = newTheme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+      
+      localStorage.setItem('theme', newTheme);
+      
+      // Animación del botón
+      document.querySelector('.theme-toggle').style.transform = 'scale(0.8)';
+      setTimeout(() => {
+        document.querySelector('.theme-toggle').style.transform = 'scale(1)';
+      }, 150);
+    }
+
+    // Cargar tema guardado
+    document.addEventListener('DOMContentLoaded', () => {
+      const savedTheme = localStorage.getItem('theme') || 'light';
+      const html = document.documentElement;
+      const icon = document.getElementById('theme-icon');
+      
+      html.setAttribute('data-bs-theme', savedTheme);
+      icon.className = savedTheme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+    });
+
+    // Función de búsqueda en tiempo real
+    searchInput.addEventListener('input', function() {
+      const searchTerm = this.value.toLowerCase();
+      const rows = document.querySelectorAll('#tblEstudiantes tbody tr');
+      
+      rows.forEach(row => {
+        const text = row.textContent.toLowerCase();
+        if (text.includes(searchTerm)) {
+          row.style.display = '';
+          row.style.animation = 'fadeIn 0.3s ease-out';
+        } else {
+          row.style.display = 'none';
+        }
+      });
+    });
+
+    // Botón Nuevo Estudiante
+    document.getElementById('btnNuevo').addEventListener('click', () => {
+      const form = document.getElementById('frmEstudiante');
+      form.action = '/estudiantes';
+      form.reset();
+      syncNombre();
+      document.getElementById('mdlTitle').innerHTML = '<i class="fas fa-user-plus me-2"></i>Nuevo Estudiante';
+      mdl.show();
+    });
+
+    // Botones de Editar
+    document.querySelectorAll('#tblEstudiantes .btn-edit').forEach(btn => {
+      btn.addEventListener('click', (ev) => {
+        const tr = ev.target.closest('tr');
+        const e = JSON.parse(tr.getAttribute('data-estudiante'));
+        const form = document.getElementById('frmEstudiante');
+        form.action = `/estudiantes/${e.id_Estudiante}`;
+
+        // Llenar el formulario con datos existentes
+        document.getElementById('carne').value = e.carne ?? '';
+        document.getElementById('nombres').value = e.nombres ?? '';
+        document.getElementById('apellidos').value = e.apellidos ?? '';
+        document.getElementById('direccion').value = e.direccion ?? '';
+        document.getElementById('telefono').value = e.telefono ?? '';
+        document.getElementById('correo_Electronico').value = e.correo_Electronico ?? '';
+        
+        if (e.fecha_Nacimiento) {
+          document.getElementById('fecha_Nacimiento').value = e.fecha_Nacimiento.split('T')[0];
+        }
+        if (e.id_Tipo_Sangre) {
+          selTipo.value = e.id_Tipo_Sangre;
+        }
+        syncNombre();
+
+        document.getElementById('mdlTitle').innerHTML = '<i class="fas fa-user-edit me-2"></i>Editar Estudiante';
+        mdl.show();
+      });
+    });
+
+    // Confirmación de eliminación con SweetAlert
+    document.querySelectorAll('.frm-delete').forEach(f => {
+      f.addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        Swal.fire({
+          title: '¿Estás seguro?',
+          text: 'Esta acción no se puede deshacer',
+          icon: 'warning',
+          showCancelButton: true,
+          confirmButtonColor: '#d33',
+          cancelButtonColor: '#6c757d',
+          confirmButtonText: 'Sí, eliminar',
+          cancelButtonText: 'Cancelar',
+          background: document.documentElement.getAttribute('data-bs-theme') === 'dark' ? '#1a1a2e' : '#fff',
+          color: document.documentElement.getAttribute('data-bs-theme') === 'dark' ? '#fff' : '#000'
+        }).then((result) => {
+          if (result.isConfirmed) {
+            f.submit();
+          }
+        });
+      });
+    });
+
+    // Animación de carga inicial
+    window.addEventListener('load', () => {
+      const spinner = document.getElementById('loadingSpinner');
+      const dataCard = document.querySelector('.data-card');
+      
+      setTimeout(() => {
+        spinner.style.display = 'none';
+        dataCard.style.opacity = '1';
+      }, 500);
+    });
+
+    // Efectos hover para las filas de la tabla
+    document.querySelectorAll('.student-row').forEach(row => {
+      row.addEventListener('mouseenter', function() {
+        this.style.transform = 'scale(1.01)';
+        this.style.transition = 'all 0.3s ease';
+      });
+      
+      row.addEventListener('mouseleave', function() {
+        this.style.transform = 'scale(1)';
+      });
+    });
+
+    // Validación de formulario en tiempo real
+    document.getElementById('frmEstudiante').addEventListener('submit', function(e) {
+      const carne = document.getElementById('carne').value;
+      const pattern = /^E(00[1-9]|0[1-9][0-9]|[1-9][0-9]{2})$/;
+      
+      if (!pattern.test(carne)) {
+        e.preventDefault();
+        Swal.fire({
+          title: 'Error en el carné',
+          text: 'El formato del carné debe ser E001 a E999',
+          icon: 'error',
+          confirmButtonColor: '#667eea'
+        });
+        return false;
+      }
+    });
+  </script>
+</body>
+</html>
